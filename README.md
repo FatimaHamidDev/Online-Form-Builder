@@ -4,6 +4,7 @@ A simple and powerful Online Form Builder built with Vanilla JavaScript, allowin
 
 ✨ Features
 ➕ Add form fields (Text, Email, Textarea, Select)
+
 ✏️ Edit field labels & required state
 🗑️ Delete fields
 👀 Live form preview
