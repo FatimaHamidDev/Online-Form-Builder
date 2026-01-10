@@ -6,26 +6,38 @@ A simple and powerful Online Form Builder built with Vanilla JavaScript, allowin
 ➕ Add form fields (Text, Email, Textarea, Select)
 
 ✏️ Edit field labels & required state
+
 🗑️ Delete fields
+
 👀 Live form preview
+
 📤 Export form configuration as JSON
+
 🎯 No frameworks — pure HTML, CSS, and JavaScript
 
+
 🛠️ Tech Stack
+
 ➜ HTML5 – Semantic structure
+
 ➜ CSS3 – Modern, responsive layout
+
 ➜ Vanilla JavaScript – State management & DOM rendering
 
 📁 Project Structure
+
 online-form-builder/
 ├── index.html   # App layout
 ├── style.css    # Styling & layout
 └── script.js    # Application logic
 
 🚀 Getting Started
+
 ➜ Clone the repository
 git clone [https://github.com/FatimaHamidDev/Online-Form-Builder]
+
 ➜ Open index.html in your browser
+
 ➜ Start building forms 🎉
 
 📦 Example JSON Output
