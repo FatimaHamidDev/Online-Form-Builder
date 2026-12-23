@@ -1,46 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
-    
 <head>
-    <meta charset="UTF-8">
-    <title>Online Form Builder</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkform — form builder</title>
+  <meta name="description" content="Build forms by dragging fields onto a sheet. Validation, conditional logic, multi-step pages, and export to JSON or a standalone HTML page.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236a3de0'/%3E%3Crect x='8' y='9' width='16' height='5' rx='1.5' fill='%23ffb36b'/%3E%3Crect x='8' y='18' width='11' height='2.5' rx='1.2' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('inkform:theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
-<body>
+<body data-mode="build">
 
-<div class="app">
-    <header>
-        <h1>Online Form Builder</h1>
-        <button id="exportBtn">Export JSON</button>
-    </header>
-
-    <main>
-        <!-- Left Panel -->
-        <section class="controls">
-            <h3>Add Fields</h3>
-            <button onclick="addField('text')">Text</button>
-            <button onclick="addField('email')">Email</button>
-            <button onclick="addField('textarea')">Textarea</button>
-            <button onclick="addField('select')">Select</button>
-        </section>
-
-        <!-- Right Panel -->
-        <section class="preview">
-            <h3>Form Preview</h3>
-            <form id="formPreview"></form>
-        </section>
-    </main>
-
-    <!-- JSON Modal -->
-    <div class="modal" id="jsonModal">
-        <div class="modal-content">
-            <h3>Form JSON</h3>
-            <pre id="jsonOutput"></pre>
-            <button onclick="closeModal()">Close</button>
-        </div>
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Inkform</span>
+      <span class="save-state" id="saveState" aria-live="polite">Saved</span>
     </div>
-</div>
 
-<script src="script.js"></script>
+    <div class="mode-switch" role="tablist" aria-label="Mode">
+      <button role="tab" class="mode-btn" data-mode="build" aria-selected="true">Build</button>
+      <button role="tab" class="mode-btn" data-mode="preview" aria-selected="false">Preview</button>
+      <span class="mode-thumb" aria-hidden="true"></span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled></button>
+      <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled></button>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="btn btn-quiet hide-sm" id="templatesBtn">Templates</button>
+      <button class="btn btn-quiet hide-sm" id="importBtn">Import</button>
+      <button class="btn btn-ink" id="exportBtn">Export</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch theme"></button>
+      <button class="icon-btn hide-sm" id="helpBtn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"></button>
+    </div>
+    <input type="file" id="importInput" accept="application/json,.json" hidden>
+  </header>
+
+  <!-- ============ Workspace ============ -->
+  <main class="workspace">
+
+    <!-- Field palette -->
+    <aside class="palette" aria-label="Add fields">
+      <div class="palette-scroll" id="palette"></div>
+      <button class="palette-templates show-sm btn btn-quiet" id="templatesBtnSm">Templates</button>
+    </aside>
+
+    <!-- Canvas: the sheet of paper -->
+    <section class="desk" id="desk" aria-label="Form canvas">
+      <div class="sheet-wrap" id="sheetWrap">
+        <div class="sheet" id="sheet">
+          <div class="sheet-head">
+            <label class="sr-only" for="formTitle">Form title</label>
+            <input id="formTitle" class="sheet-title" type="text" autocomplete="off" placeholder="Untitled form">
+            <label class="sr-only" for="formDesc">Form description</label>
+            <textarea id="formDesc" class="sheet-desc" rows="1" placeholder="Add a short description (optional)"></textarea>
+          </div>
+          <ol class="field-list" id="fieldList" aria-label="Fields"></ol>
+        </div>
+      </div>
+
+      <div class="preview-wrap" id="previewWrap" hidden>
+        <div class="preview-bar">
+          <div class="seg" role="group" aria-label="Preview width">
+            <button class="seg-btn is-active" data-width="desktop" aria-pressed="true"></button>
+            <button class="seg-btn" data-width="mobile" aria-pressed="false"></button>
+          </div>
+          <p class="preview-note">This is how people will see your form. Try filling it in.</p>
+        </div>
+        <div class="sheet preview-sheet" id="previewSheet"></div>
+      </div>
+    </section>
+
+    <!-- Inspector -->
+    <aside class="inspector" id="inspector" aria-label="Settings"></aside>
+  </main>
+
+  <!-- ============ Dialogs ============ -->
+  <dialog class="dialog dialog-wide" id="templatesDialog" aria-labelledby="tplTitle">
+    <div class="dialog-head">
+      <h2 id="tplTitle">Start from a template</h2>
+      <button class="icon-btn" data-close aria-label="Close"></button>
+    </div>
+    <p class="dialog-lead">Loading a template replaces the current form. You can undo it with Ctrl+Z.</p>
+    <div class="tpl-grid" id="tplGrid"></div>
+  </dialog>
+
+  <dialog class="dialog dialog-wide" id="exportDialog" aria-labelledby="expTitle">
+    <div class="dialog-head">
+      <h2 id="expTitle">Export</h2>
+      <button class="icon-btn" data-close aria-label="Close"></button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab is-active" data-export="json" aria-selected="true">JSON schema</button>
+      <button role="tab" class="tab" data-export="html" aria-selected="false">HTML page</button>
+    </div>
+    <p class="dialog-lead" id="exportLead"></p>
+    <pre class="code" id="exportCode" tabindex="0"></pre>
+    <div class="dialog-actions">
+      <button class="btn btn-quiet" id="copyExport">Copy</button>
+      <button class="btn btn-ink" id="downloadExport">Download</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <h2 id="helpTitle">Keyboard shortcuts</h2>
+      <button class="icon-btn" data-close aria-label="Close"></button>
+    </div>
+    <dl class="keys">
+      <div><dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></dt><dd>Redo</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>D</kbd></dt><dd>Duplicate the selected field</dd></div>
+      <div><dt><kbd>Delete</kbd></dt><dd>Remove the selected field</dd></div>
+      <div><dt><kbd>Alt</kbd> <kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Move the selected field</dd></div>
+      <div><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Switch between Build and Preview</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Deselect and show form settings</dd></div>
+    </dl>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/fields.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/runtime.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
