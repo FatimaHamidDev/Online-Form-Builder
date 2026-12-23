@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inkform — form builder</title>
+  <title>Teaform — form builder</title>
   <meta name="description" content="Build forms by dragging fields onto a sheet. Validation, conditional logic, multi-step pages, and export to JSON or a standalone HTML page.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236a3de0'/%3E%3Crect x='8' y='9' width='16' height='5' rx='1.5' fill='%23ffb36b'/%3E%3Crect x='8' y='18' width='11' height='2.5' rx='1.2' fill='white'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
     // Apply the saved theme before first paint to avoid a flash.
     (function () {
       var t = null;
-      try { t = localStorage.getItem('inkform:theme'); } catch (e) {}
+      try { t = localStorage.getItem('teaform:theme') || localStorage.getItem('inkform:theme'); } catch (e) {}
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     })();
@@ -25,8 +25,8 @@
   <!-- ============ Top bar ============ -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">Inkform</span>
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="28" height="28">
+      <span class="brand-name"><b>Tea</b>form</span>
       <span class="save-state" id="saveState" aria-live="polite">Saved</span>
     </div>
 

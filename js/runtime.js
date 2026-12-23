@@ -436,7 +436,7 @@ function formRuntime(schema, root, options) {
 /* Styles for the rendered form. Shared by the live preview
    and by exported HTML pages, so there is one source of truth. */
 const FORM_RUNTIME_CSS = `
-.fr-root{--fr-ink:#221a3d;--fr-soft:#655d80;--fr-rule:#e0dbea;--fr-field:#f7f5fb;--fr-accent:#6a3de0;--fr-on-accent:#fff;--fr-danger:#c9302c;--fr-mark:#ffa552;--fr-font:"Instrument Sans",system-ui,sans-serif;--fr-display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;color:var(--fr-ink);font-family:var(--fr-font);font-size:16px;line-height:1.5}
+.fr-root{--fr-ink:#262824;--fr-soft:#63675d;--fr-rule:#e3e2d6;--fr-field:#f6f6f0;--fr-accent:#4f7f44;--fr-on-accent:#fff;--fr-danger:#c9302c;--fr-mark:#e8b04f;--fr-font:"Instrument Sans",system-ui,sans-serif;--fr-display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;color:var(--fr-ink);font-family:var(--fr-font);font-size:16px;line-height:1.5}
 .fr-root *{box-sizing:border-box}
 .fr-form{display:flex;flex-direction:column;gap:28px}
 .fr-head{display:flex;flex-direction:column;gap:6px}

@@ -1,36 +1,47 @@
-# Inkform — a drag-and-drop form builder
+<p align="center"><img src="assets/teaform-logo.png" alt="Teaform" width="320"></p>
 
-Build a form by dragging fields onto a sheet, set rules and conditions for each question, try it out in a live preview, then export it as JSON or as a standalone HTML page that works anywhere.
+# Teaform
 
-Built with plain HTML, CSS and JavaScript — no frameworks, no build step.
+A drag-and-drop form builder that runs entirely in the browser. You build a form on a sheet, set validation rules and show/hide conditions for each question, try it in a live preview, then export it as a JSON schema or as a standalone HTML page.
 
-## Features
+It uses plain HTML, CSS and JavaScript, with no frameworks, no dependencies and no build step.
 
-**Building**
-- 14 field types: short and long answer, email, number, phone, date, file upload, dropdown, single choice, checkboxes, star rating, section title, text block and page break
-- Drag fields from the side panel onto the sheet, or click to add them; drag to reorder
-- Side-by-side layout with full or half-width fields
-- Settings panel for each field: question, placeholder, help text, options, rules and visibility
-- Paste a list into an option box to add one option per line
+## What it does
 
-**Rules and logic**
-- Required fields, character limits, number ranges, min/max choices
-- Custom formats with regular expressions and your own error message
-- Conditional logic: show a question only when an earlier answer *is*, *is not*, *contains*, *is more/less than*, or *is (not) answered*
-- Multi-step forms: page breaks split the form into steps with a progress bar
+**Building a form**
+- 14 field types: short answer, long answer, email, number, phone, date, file upload, dropdown, single choice, checkboxes, star rating, section title, text block and page break
+- Add fields by dragging them from the left panel onto the sheet or by clicking them, then drag to reorder
+- Fields can be full width or half width, so two fit side by side
+- A settings panel for the selected field covers its question, placeholder, help text, options, rules and visibility
+- Pasting a list into an option box adds one option per line
 
-**Workflow**
-- Live preview with real validation, plus a phone-width view
-- Test responses panel that shows exactly what data the form collects
-- Undo/redo (150 steps), keyboard shortcuts, autosave to localStorage
-- Five starter templates (job application, contact, event registration, customer feedback, blank)
-- Export the schema as JSON, or as a self-contained HTML page with validation, logic and steps built in
-- Import JSON (including files exported from the first version of this project)
-- Light and dark themes, responsive down to phone screens, keyboard accessible, respects reduced motion
+**Validation and logic**
+- Required fields, min/max characters, number ranges, and min/max selections for checkboxes
+- Custom formats using a regular expression, with your own error message
+- Conditional visibility: show a field only when an earlier answer *is*, *is not*, *contains*, *is more than*, *is less than*, *is answered* or *is not answered*
+- Page breaks split the form into steps with a progress bar
+
+**Working with it**
+- Preview mode runs the real form with validation, and has a phone-width view
+- A "Test responses" panel shows the data each preview submission would produce
+- Undo/redo (up to 150 steps) and keyboard shortcuts
+- The form autosaves to the browser's `localStorage`
+- Five starter templates: blank sheet, job application, contact, event registration and customer feedback
+- Export as a JSON schema, or as one self-contained HTML file with the validation, logic and steps built in
+- Import a JSON schema, including the older format where the file is just an array of fields
+- Light and dark themes, a responsive layout down to phone width, keyboard access, and support for reduced motion
+
+## What it does not do
+
+There is no backend, so be aware of these limits:
+
+- **Responses are not stored anywhere.** Preview submissions only appear in the Test responses panel and are gone after a reload. The exported HTML page logs each submission to the browser console. To collect real answers, replace the `onSubmit` function in the exported file with a call to your own server.
+- **File upload fields record only the file name**, not the file itself.
+- **Forms are saved only in the current browser.** There are no accounts, no sharing links and no syncing between devices. Use Export/Import to move a form.
 
 ## How it works
 
-The whole form is one JSON object — the **schema**. Every part of the interface is drawn from it:
+The whole form is a single JSON object, called the **schema**, and every part of the interface is drawn from it:
 
 ```
 user action ──▶ update state.form ──▶ commit()  ──▶ history snapshot + localStorage
@@ -53,36 +64,38 @@ A field in the schema looks like this:
 }
 ```
 
-`js/runtime.js` contains `formRuntime(schema, element)`, a self-contained function that turns a schema into a working form. The builder uses it for the preview, and the HTML export embeds its source code (`formRuntime.toString()`), so the live preview and the exported page behave identically.
+`js/runtime.js` contains `formRuntime(schema, element, options)`, a self-contained function that turns a schema into a working form. The builder uses it for the preview, and the HTML export embeds its source code (`formRuntime.toString()`). That means the preview and the exported page run the same code and behave the same way.
 
 ## Project structure
 
 ```
-index.html        page layout and dialogs
-style.css         builder interface styles (light + dark)
-script.js         builder app: state, history, rendering, drag and drop, import/export
-js/fields.js      field types, icons, createField()
-js/templates.js   starter templates
-js/runtime.js     formRuntime() + shared form CSS (used by preview and export)
+index.html          page layout and dialogs
+style.css           builder interface styles (light and dark themes)
+script.js           builder app: state, history, rendering, drag and drop, import/export
+js/fields.js        field types, icons, createField()
+js/templates.js     starter templates
+js/runtime.js       formRuntime() and the form CSS shared by the preview and the export
+assets/mark.svg     logo mark (top bar and favicon)
+assets/teaform-logo.png  full logo
 ```
 
 ## Run it
 
-Open `index.html` in a browser. Nothing to install.
+Open `index.html` in a browser. There is nothing to install. The fonts load from Google Fonts, so without an internet connection the page falls back to system fonts.
 
 ## Keyboard shortcuts
 
 | Keys | Action |
 | --- | --- |
-| Ctrl + Z / Ctrl + Shift + Z | Undo / redo |
+| Ctrl + Z / Ctrl + Shift + Z (or Ctrl + Y) | Undo / redo |
 | Ctrl + D | Duplicate the selected field |
-| Delete | Remove the selected field |
+| Delete / Backspace | Remove the selected field |
 | Alt + ↑ / ↓ | Move the selected field |
 | Ctrl + Enter | Switch between Build and Preview |
-| Esc | Deselect |
+| Esc | Deselect and show form settings |
 
-## Ideas for later
+## Possible next steps
 
-- Save forms and collect responses with a backend (Node.js, Express, MongoDB)
-- Shareable public links and a responses dashboard
-- Generate a form from a plain-language description with an LLM
+- A Node.js/Express/MongoDB backend to save forms and collect responses
+- Shareable public links and a dashboard for responses
+- Real file uploads
