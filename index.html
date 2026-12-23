@@ -5,7 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Teaform — form builder</title>
   <meta name="description" content="Build forms by dragging fields onto a sheet. Validation, conditional logic, multi-step pages, and export to JSON or a standalone HTML page.">
+  <link rel="canonical" href="https://teaform.netlify.app/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+
+  <!-- Link previews (Open Graph and Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teaform — form builder">
+  <meta property="og:description" content="Build forms by dragging fields onto a sheet. Validation, conditional logic, multi-step pages, and export to JSON or a standalone HTML page.">
+  <meta property="og:url" content="https://teaform.netlify.app/">
+  <meta property="og:image" content="https://teaform.netlify.app/assets/screenshot-build.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="The Teaform builder in Build mode with a job application form">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Teaform — form builder">
+  <meta name="twitter:description" content="Build forms by dragging fields onto a sheet. Validation, conditional logic, multi-step pages, and export to JSON or a standalone HTML page.">
+  <meta name="twitter:url" content="https://teaform.netlify.app/">
+  <meta name="twitter:image" content="https://teaform.netlify.app/assets/screenshot-build.png">
+  <meta name="twitter:image:alt" content="The Teaform builder in Build mode with a job application form">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -56,6 +74,7 @@
     <aside class="palette" aria-label="Add fields">
       <div class="palette-scroll" id="palette"></div>
       <button class="palette-templates show-sm btn btn-quiet" id="templatesBtnSm">Templates</button>
+      <p class="credit credit-panel">Built by <a href="https://fatimahamid.com" target="_blank" rel="noopener">Fatima Hamid</a> · <a href="https://github.com/FatimaHamidDev/Online-Form-Builder" target="_blank" rel="noopener">Source code</a></p>
     </aside>
 
     <!-- Canvas: the sheet of paper -->
@@ -70,6 +89,8 @@
           </div>
           <ol class="field-list" id="fieldList" aria-label="Fields"></ol>
         </div>
+        <!-- Phone-width copy of the credit; the side panel's copy is hidden there. -->
+        <p class="credit credit-sheet">Built by <a href="https://fatimahamid.com" target="_blank" rel="noopener">Fatima Hamid</a> · <a href="https://github.com/FatimaHamidDev/Online-Form-Builder" target="_blank" rel="noopener">Source code</a></p>
       </div>
 
       <div class="preview-wrap" id="previewWrap" hidden>

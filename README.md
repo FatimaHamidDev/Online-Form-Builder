@@ -2,9 +2,13 @@
 
 # Teaform
 
+**[Live demo → teaform.netlify.app](https://teaform.netlify.app/)**
+
 A drag-and-drop form builder that runs entirely in the browser. You build a form on a sheet, set validation rules and show/hide conditions for each question, try it in a live preview, then export it as a JSON schema or as a standalone HTML page.
 
 It uses plain HTML, CSS and JavaScript, with no frameworks, no dependencies and no build step.
+
+[![The Teaform builder in Build mode: field types on the left, the job application form on the sheet in the middle, and form settings on the right](assets/screenshot-build.png)](https://teaform.netlify.app/)
 
 ## What it does
 
@@ -23,6 +27,9 @@ It uses plain HTML, CSS and JavaScript, with no frameworks, no dependencies and 
 
 **Working with it**
 - Preview mode runs the real form with validation, and has a phone-width view
+
+  ![The job application form in Preview mode, showing step 1 of 3 with a progress bar, and the empty Test responses panel on the right](assets/screenshot-preview.png)
+
 - A "Test responses" panel shows the data each preview submission would produce
 - Undo/redo (up to 150 steps) and keyboard shortcuts
 - The form autosaves to the browser's `localStorage`
@@ -77,11 +84,15 @@ js/templates.js     starter templates
 js/runtime.js       formRuntime() and the form CSS shared by the preview and the export
 assets/mark.svg     logo mark (top bar and favicon)
 assets/teaform-logo.png  full logo
+assets/screenshot-build.png    README screenshot of Build mode
+assets/screenshot-preview.png  README screenshot of Preview mode
 ```
 
 ## Run it
 
-Open `index.html` in a browser. There is nothing to install. The fonts load from Google Fonts, so without an internet connection the page falls back to system fonts.
+Try it online at [teaform.netlify.app](https://teaform.netlify.app/).
+
+To run it locally, clone the repository and open `index.html` in a browser. There is nothing to install. The fonts load from Google Fonts, so without an internet connection the page falls back to system fonts.
 
 ## Keyboard shortcuts
 
